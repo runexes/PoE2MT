@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This project is a fork of [PoE2MT](https://github.com/igodspy/PoE2MT) by igodspy.
 Entries below cover changes made in this fork; the original project history is kept in its own repository.
 
+## [0.2.4] - 2026-12-21
+
+### Added
+
+- Open Graph and Twitter metadata with a 1200x630 preview image for shared links.
+
+### Changed
+
+- Development dependencies updated to their latest compatible versions.
+
+### Security
+
+- `npm audit` findings resolved: `electron-builder` updated and safe transitive versions forced for `tar`, `minimatch`, `semver`, `glob`, `@electron/asar` and `rimraf`. `npm audit` reports 0 vulnerabilities.
+
 ## [0.2.3] - 2026-10-29
 
 ### Added
@@ -92,6 +106,7 @@ First release of the Electron desktop fork.
 
 - Browser and `file://` usage; the app now requires Electron.
 
+[0.2.4]: https://github.com/runexes/PoE2MT/releases/tag/v0.2.4
 [0.2.3]: https://github.com/runexes/PoE2MT/releases/tag/v0.2.3
 [0.2.2]: https://github.com/runexes/PoE2MT/releases/tag/v0.2.2
 [0.2.1]: https://github.com/runexes/PoE2MT/releases/tag/v0.2.1
