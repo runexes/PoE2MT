@@ -38,7 +38,8 @@
     "lint": "eslint src electron",
     "format": "prettier --write \"**/*.js\"",
     "format:check": "prettier --check \"**/*.js\"",
-    "test": "node --test"
+    "test": "node --test",
+    "postinstall": "patch-package"
   },
   "build": {
     "appId": "com.poe2mt.app",
@@ -73,11 +74,20 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "electron": "^44.7.0",
-    "electron-builder": "^26.15.3",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
-    "eslint": "^10.12.0",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.1.8",
-    "globals": "^17.13.0",
-    "prettier": "^3.9.10"
+    "globals": "^17.15.0",
+    "patch-package": "^8.0.1",
+    "prettier": "^3.10.3"
+  },
+  "overrides": {
+    "tar": "^8.1.12",
+    "minimatch": "^11.0.8",
+    "semver": "^7.8.6",
+    "glob": "^15.0.9",
+    "@electron/asar": "^4.3.4",
+    "rimraf": "^6.1.6"
   }
 }
