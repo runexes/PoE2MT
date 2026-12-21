@@ -12,7 +12,7 @@ export const STATE_STORAGE_KEY = "poe2-map-tracker-state";
 
 export const REQUIRED_LOG_FILE = "Client.txt";
 export const STATE_VERSION = "0.2.3";
-export const DEFAULT_START_DATE = "2026-09-04";
+export const DEFAULT_START_DATE = "2026-12-11";
 export const DEFAULT_LANGUAGE = "en";
 
 export const DEFAULT_TEMPLATE = ["Simulacrum: {location_count:Simulacrum of Delusion}", "Voices: 0"].join("\n");
