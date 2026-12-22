@@ -1,3 +1,4 @@
 src/bundle.js
+src/data/locations.data.js
 dist
 node_modules
