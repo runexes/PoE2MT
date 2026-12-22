@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This project is a fork of [PoE2MT](https://github.com/igodspy/PoE2MT) by igodspy.
 Entries below cover changes made in this fork; the original project history is kept in its own repository.
 
+## [1.0.0] - 2026-12-22
+
+First stable release of the browser-based fork.
+
+### Added
+
+- Boss records: Sevira added as a boss location.
+- New location data added.
+
+### Changed
+
+- **BREAKING:** Electron desktop app removed. The app runs as a local web app (`npm run serve` / `npm start`).
+- **BREAKING:** Local overlay HTTP server and Electron IPC/config removed. Overlay text is delivered via OBS WebSocket (`obs-websocket` v5) only.
+- Overlay manager and settings simplified to OBS WebSocket configuration.
+- Log file access uses the browser File System Access API (with a fallback picker).
+- Dev tooling simplified: lint targets `src/` and `scripts/`; Electron build/packaging scripts and the Electron release workflow removed.
+
 ## [0.2.4] - 2026-12-21
 
 ### Added
@@ -106,6 +123,7 @@ First release of the Electron desktop fork.
 
 - Browser and `file://` usage; the app now requires Electron.
 
+[1.0.0]: https://github.com/runexes/PoE2MT/releases/tag/v1.0.0
 [0.2.4]: https://github.com/runexes/PoE2MT/releases/tag/v0.2.4
 [0.2.3]: https://github.com/runexes/PoE2MT/releases/tag/v0.2.3
 [0.2.2]: https://github.com/runexes/PoE2MT/releases/tag/v0.2.2

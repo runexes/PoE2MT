@@ -1,5 +1,7 @@
 # PoE 2 Map Tracker
 
+**Use it online (no install):** [runexes.github.io/PoE2MT](https://runexes.github.io/PoE2MT/) — open the site, pick your `Client.txt`, and good luck on your maps, Exile!
+
 Local tracker for Path of Exile 2 map runs. Reads `Client.txt`, tracks map/anomaly/citadel/expedition/boss runs and deaths, and pushes overlay text into OBS via OBS WebSocket.
 
 ## Features
