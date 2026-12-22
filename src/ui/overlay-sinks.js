@@ -1,6 +1,5 @@
 import { obsClient } from "../obs/client.js";
 
-export function publishOverlay({ overlayId, text, variables }) {
-  window.statsServer?.publish({ overlayId, text, variables });
+export function publishOverlay({ overlayId, text }) {
   obsClient.setText(overlayId, text);
 }

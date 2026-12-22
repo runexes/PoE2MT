@@ -1,6 +1,6 @@
 NPM  := npm
 
-.PHONY: install start dev build serve lint format format-check test pack dist-win dist-mac
+.PHONY: install start dev build serve lint format format-check test
 
 install:
 	$(NPM) install
@@ -28,12 +28,3 @@ format-check:
 
 test:
 	$(NPM) test
-
-pack:
-	$(NPM) run pack
-
-dist-win:
-	$(NPM) run dist:win
-
-dist-mac:
-	$(NPM) run dist:mac

@@ -9,7 +9,7 @@ const SUPPORTED_LANGUAGES = ["en", "ru"];
 const LANGUAGE_STORAGE_KEY = "poe2-map-tracker-language";
 
 export function t(key, params) {
-  const template = state.messages?.[key];
+  const template = state.messages?.[key] ?? CATALOGS[state.language]?.[key] ?? CATALOGS[DEFAULT_LANGUAGE]?.[key];
   if (template == null) return key;
   if (!params) return template;
   return String(template).replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name) =>
@@ -73,19 +73,6 @@ function loadLocalMessages(language) {
 }
 
 export async function fetchMessages(language) {
-  if (window.statsServer?.i18nGet) {
-    try {
-      const info = await window.statsServer.i18nGet();
-      if (info?.messages) {
-        return {
-          language: info.language || language || DEFAULT_LANGUAGE,
-          messages: info.messages
-        };
-      }
-    } catch {
-      // fall through to the bundled catalogs
-    }
-  }
   const selected = language || guessLanguage();
   return { language: selected, messages: loadLocalMessages(selected) };
 }

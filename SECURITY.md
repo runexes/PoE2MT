@@ -6,7 +6,7 @@ The latest release receives security fixes.
 
 | Version | Supported |
 | ------- | --------- |
-| 0.1.x   | Yes       |
+| 0.2.x   | Yes       |
 
 ## Reporting a vulnerability
 
@@ -27,6 +27,7 @@ credit you in the release notes unless you ask to stay anonymous.
 
 ## Scope
 
-This application runs locally and only reads the log file you select. Areas of interest include
-the local overlay HTTP server and the Electron IPC surface. Please keep reports specific to this
-project; issues in upstream dependencies should be reported upstream.
+This application runs locally in your browser and only reads the log file you select. Areas of
+interest include log parsing, the local dev/static server, and the OBS WebSocket integration.
+Please keep reports specific to this project; issues in upstream dependencies should be reported
+upstream.

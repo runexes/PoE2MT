@@ -4,7 +4,7 @@ import prettier from "eslint-config-prettier";
 
 export default [
   {
-    ignores: ["src/bundle.js", "dist/**", "node_modules/**"]
+    ignores: ["src/bundle.js", "dist/**", "node_modules/**", "_site/**"]
   },
   js.configs.recommended,
   {
@@ -21,7 +21,7 @@ export default [
     }
   },
   {
-    files: ["electron/**/*.js"],
+    files: ["scripts/**/*.js"],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "commonjs",

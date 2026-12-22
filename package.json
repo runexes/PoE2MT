@@ -1,7 +1,7 @@
 {
   "name": "poe2mt-app",
   "version": "0.2.4",
-  "description": "Electron desktop tracker for Path of Exile 2 map runs.",
+  "description": "Browser tracker for Path of Exile 2 map runs.",
   "license": "MIT",
   "author": "runexes (https://github.com/runexes)",
   "homepage": "https://github.com/runexes/PoE2MT#readme",
@@ -16,7 +16,6 @@
     "path-of-exile",
     "path-of-exile-2",
     "poe2",
-    "electron",
     "tracker",
     "overlay",
     "client.txt"
@@ -25,69 +24,23 @@
     "node": ">=22.12.0"
   },
   "type": "commonjs",
-  "main": "electron/main.js",
+  "main": "scripts/serve.js",
   "scripts": {
     "build": "esbuild src/app.js --bundle --minify --format=iife --target=es2022 --outfile=src/bundle.js",
     "build:watch": "npm run build -- --watch",
     "serve": "node scripts/serve.js",
-    "start": "npm run build && electron .",
-    "pack": "npm run build && electron-builder --dir",
-    "dist": "npm run build && electron-builder --publish never",
-    "dist:win": "npm run build && electron-builder --win --publish never",
-    "dist:mac": "npm run build && electron-builder --mac --publish never",
-    "lint": "eslint src electron",
+    "start": "npm run build && node scripts/serve.js",
+    "lint": "eslint src scripts",
     "format": "prettier --write \"**/*.js\"",
     "format:check": "prettier --check \"**/*.js\"",
-    "test": "node --test",
-    "postinstall": "patch-package"
-  },
-  "build": {
-    "appId": "com.poe2mt.app",
-    "productName": "PoE2 Map Tracker",
-    "files": [
-      "electron/**/*",
-      "i18n/**/*",
-      "src/index.html",
-      "src/styles.css",
-      "src/favicon.ico",
-      "src/bundle.js",
-      "package.json"
-    ],
-    "directories": {
-      "output": "dist"
-    },
-    "win": {
-      "target": "nsis",
-      "artifactName": "poe2mt.${ext}"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "runAfterFinish": false
-    },
-    "mac": {
-      "target": "dmg",
-      "category": "public.app-category.utilities",
-      "artifactName": "poe2mt.${ext}"
-    }
+    "test": "node --test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "electron": "^44.7.0",
-    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.15.0",
-    "patch-package": "^8.0.1",
     "prettier": "^3.10.3"
-  },
-  "overrides": {
-    "tar": "^8.1.12",
-    "minimatch": "^11.0.8",
-    "semver": "^7.8.6",
-    "glob": "^15.0.9",
-    "@electron/asar": "^4.3.4",
-    "rimraf": "^6.1.6"
   }
 }

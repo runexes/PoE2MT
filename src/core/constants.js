@@ -31,5 +31,3 @@ export function isValidOverlayId(value) {
   }
   return true;
 }
-
-export const isElectron = Boolean(window.statsServer);

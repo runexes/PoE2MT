@@ -11,12 +11,10 @@ import {
   handleOverlayChange,
   handleOverlayClick,
   handleOverlayInput,
-  initStatsServer,
+  initOverlayManager,
   overlayManagerOpen,
-  persistConfig,
   renderOverlayList,
-  toggleOverlayManager,
-  toggleServer
+  toggleOverlayManager
 } from "./ui/overlays.js";
 import { applyLocationFilter, refreshListView, syncFilterButtons } from "./ui/summary.js";
 import { handleTableScroll, resetVisibleRows } from "./ui/table.js";
@@ -26,7 +24,7 @@ import { render, renderStatsState } from "./ui/render.js";
 async function init() {
   wireEvents();
   await initI18n();
-  await Promise.all([initStatsServer(), restoreSavedState(), initObsPanel()]);
+  await Promise.all([initOverlayManager(), restoreSavedState(), initObsPanel()]);
   applyTranslations();
   updateLangToggle();
   render();
@@ -82,9 +80,6 @@ function wireEvents() {
   els.streamToggle.addEventListener("click", toggleOverlayManager);
   els.addOverlay.addEventListener("click", addOverlay);
   els.langToggle.addEventListener("click", toggleLanguage);
-  els.serverStart.addEventListener("click", toggleServer);
-  els.statsPort.addEventListener("change", persistConfig);
-  els.autoStart.addEventListener("change", persistConfig);
   els.overlayList.addEventListener("input", handleOverlayInput);
   els.overlayList.addEventListener("change", handleOverlayChange);
   els.overlayList.addEventListener("click", handleOverlayClick);
@@ -124,7 +119,6 @@ async function setLanguage(language) {
   updateLangToggle();
   saveLocalLanguage(language);
   try {
-    await persistConfig();
     const info = await fetchMessages(language);
     state.language = info.language || language;
     state.messages = info.messages || {};

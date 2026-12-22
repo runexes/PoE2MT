@@ -4,8 +4,7 @@ import {
   REVERSE_SCAN_CHUNK_BYTES,
   STATE_VERSION,
   TAIL_BYTES,
-  TAIL_LINES,
-  isElectron
+  TAIL_LINES
 } from "../core/constants.js";
 import { readLocalState, saveLocalState, state } from "../core/state.js";
 import { els, setProgress } from "../core/dom.js";
@@ -13,7 +12,6 @@ import { t } from "../core/i18n.js";
 import { isHiddenRecord, refreshClassification } from "../data/classification.js";
 import { parseLines, recalculateDurations, recalculateRunCounts } from "./parser.js";
 import { collectRecordDeaths, isOnOrAfterStartDate, lineDate, normalizeCharacterName } from "../core/utils.js";
-import { RemoteClientFile } from "./file-source.js";
 import { deleteHandle, readHandle } from "./handle-store.js";
 import { hasReadPermission } from "./permissions.js";
 import { render, renderRealtimeToggle } from "../ui/render.js";
@@ -257,16 +255,7 @@ export async function restoreSavedState() {
     state.filePath = saved.filePath || "";
   }
 
-  let handle = await readHandle();
-  if (!handle && isElectron && state.filePath) {
-    const candidate = new RemoteClientFile(state.filePath);
-    try {
-      await candidate.getFile();
-      handle = candidate;
-    } catch {
-      state.filePath = "";
-    }
-  }
+  const handle = await readHandle();
   if (!handle) return;
 
   state.fileHandle = handle;

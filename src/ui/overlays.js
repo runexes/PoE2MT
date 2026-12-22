@@ -4,13 +4,12 @@ import { els } from "../core/dom.js";
 import { t } from "../core/i18n.js";
 import { formatDuration } from "../core/duration.js";
 import { isHiddenRecord } from "../data/classification.js";
-import { copyToClipboard, escapeHtml, normalize } from "../core/utils.js";
+import { escapeHtml, normalize } from "../core/utils.js";
 import { publishOverlay } from "./overlay-sinks.js";
 
 export let overlays = [];
 export let overlayManagerOpen = false;
 
-let serverRunning = false;
 let configSaveTimer = null;
 
 const LOCAL_CONFIG_KEY = "poe2-map-tracker-overlays";
@@ -29,11 +28,7 @@ export function renderOverlays() {
     const card = els.overlayList.querySelector(`.overlay-card[data-index="${index}"]`);
     const preview = card?.querySelector(".overlay-preview");
     if (preview) preview.textContent = overlay.rendered;
-    publishOverlay({
-      overlayId: overlay.id,
-      text: overlay.rendered,
-      variables
-    });
+    publishOverlay({ overlayId: overlay.id, text: overlay.rendered });
   });
 }
 
@@ -48,11 +43,7 @@ function publishOverlayIndex(index) {
   const preview = card?.querySelector(".overlay-preview");
   if (preview) preview.textContent = overlay.rendered;
 
-  publishOverlay({
-    overlayId: overlay.id,
-    text: overlay.rendered,
-    variables
-  });
+  publishOverlay({ overlayId: overlay.id, text: overlay.rendered });
 }
 
 export function renderOverlayList() {
@@ -137,12 +128,12 @@ export function handleOverlayChange(event) {
   const nextId = field.value.trim();
   if (!isValidOverlayId(nextId)) {
     field.value = overlay.id;
-    showOverlayIdNote(card, field, t("server.idInvalid"));
+    showOverlayIdNote(card, field, t("overlay.idInvalid"));
     return;
   }
   if (overlays.some((item, itemIndex) => itemIndex !== index && item.id === nextId)) {
     field.value = overlay.id;
-    showOverlayIdNote(card, field, t("server.idDuplicate"));
+    showOverlayIdNote(card, field, t("overlay.idDuplicate"));
     return;
   }
 
@@ -163,12 +154,6 @@ function showOverlayIdNote(card, field, message) {
 }
 
 export function handleOverlayClick(event) {
-  const urlElement = event.target.closest(".overlay-url");
-  if (urlElement) {
-    const url = urlElement.dataset.url || "";
-    copyToClipboard(url).then((ok) => flashUrl(urlElement, url, ok));
-    return;
-  }
   const button = event.target.closest(".overlay-delete");
   if (!button) return;
   const card = button.closest(".overlay-card");
@@ -180,36 +165,10 @@ export function handleOverlayClick(event) {
   renderOverlays();
 }
 
-export function initStatsServer() {
-  const hasElectron = Boolean(window.statsServer);
-  els.serverSettings.hidden = !hasElectron;
-  els.obsSettings.hidden = hasElectron;
-
-  if (!hasElectron) {
-    applyLocalConfig();
-    renderOverlayList();
-    return Promise.resolve();
-  }
-
-  return window.statsServer
-    .getConfig()
-    .then((info) => {
-      if (!info?.config) return;
-      els.statsPort.value = info.config.port;
-      els.autoStart.checked = Boolean(info.config.autoStart);
-      overlayManagerOpen = Boolean(info.config.overlayManagerOpen);
-      overlays = (info.config.overlays || []).map((overlay) => ({
-        id: overlay.id,
-        template: overlay.template || "",
-        rendered: ""
-      }));
-      renderOverlayList();
-      applyServerInfo(info);
-    })
-    .catch(() => {
-      els.serverStatus.textContent = t("server.configReadError");
-      setServerStatusError(true);
-    });
+export function initOverlayManager() {
+  applyLocalConfig();
+  renderOverlayList();
+  return Promise.resolve();
 }
 
 function readLocalConfig() {
@@ -247,79 +206,15 @@ function saveLocalConfig() {
   }
 }
 
-export function applyServerInfo(info) {
-  if (!info) return;
-  state.serverInfo = info;
-  serverRunning = Boolean(info.running);
-  els.serverStart.textContent = serverRunning ? t("overlayManager.stop") : t("overlayManager.start");
-
-  if (info.error) {
-    els.serverStatus.textContent = t("server.error", { error: info.error });
-    setServerStatusError(true);
-  } else if (serverRunning) {
-    els.serverStatus.textContent = t("server.running");
-    setServerStatusError(false);
-  } else {
-    els.serverStatus.textContent = t("server.stopped");
-    setServerStatusError(false);
-  }
-
-  els.overlayList.querySelectorAll(".overlay-url").forEach((element, index) => {
-    if (!overlays[index]) return;
-    const url = overlayUrl(overlays[index].id);
-    element.dataset.url = url;
-    element.textContent = url;
-  });
-}
-
 export function persistConfig() {
   clearTimeout(configSaveTimer);
-  if (!window.statsServer) {
-    saveLocalConfig();
-    return Promise.resolve();
-  }
-
-  const config = {
-    port: Number(els.statsPort.value),
-    autoStart: els.autoStart.checked,
-    overlayManagerOpen,
-    language: state.language,
-    overlays: overlays.map((overlay) => ({
-      id: overlay.id,
-      template: overlay.template
-    }))
-  };
-
-  return window.statsServer
-    .configSet(config)
-    .then(applyServerInfo)
-    .catch(() => {
-      els.serverStatus.textContent = t("server.saveError");
-      setServerStatusError(true);
-    });
+  saveLocalConfig();
+  return Promise.resolve();
 }
 
 export function scheduleConfigSave() {
   clearTimeout(configSaveTimer);
   configSaveTimer = setTimeout(persistConfig, 400);
-}
-
-export function toggleServer() {
-  if (!window.statsServer) return;
-  const action = serverRunning ? window.statsServer.serverStop() : window.statsServer.serverStart();
-  action.then(applyServerInfo).catch(() => {
-    els.serverStatus.textContent = t("server.controlError");
-    setServerStatusError(true);
-  });
-}
-
-function setServerStatusError(isError) {
-  els.serverStatus.classList.toggle("server-status-error", isError);
-}
-
-function overlayUrl(overlayId) {
-  const port = Number(els.statsPort.value) || 8080;
-  return `http://localhost:${port}/overlays/map/${encodeURIComponent(overlayId)}`;
 }
 
 function uniqueOverlayId() {
@@ -330,17 +225,6 @@ function uniqueOverlayId() {
     candidate = `map-${index}`;
   }
   return candidate;
-}
-
-function flashUrl(element, url, ok) {
-  clearTimeout(element.copyTimer);
-  element.classList.toggle("overlay-url-done", ok);
-  element.classList.toggle("overlay-url-error", !ok);
-  element.textContent = ok ? t("overlay.copied") : t("overlay.copyFailed");
-  element.copyTimer = setTimeout(() => {
-    element.classList.remove("overlay-url-done", "overlay-url-error");
-    element.textContent = url;
-  }, 1200);
 }
 
 function getTemplateVariables() {

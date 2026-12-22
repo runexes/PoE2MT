@@ -30,28 +30,11 @@ function readStoredObsSettings() {
 }
 
 export async function loadObsSettings() {
-  if (window.statsServer?.getConfig) {
-    try {
-      const info = await window.statsServer.getConfig();
-      if (info?.config?.obs) return sanitizeObsSettings(info.config.obs);
-    } catch {
-      // fall through to defaults
-    }
-    return defaultObsSettings();
-  }
   return readStoredObsSettings() || defaultObsSettings();
 }
 
 export async function saveObsSettings(settings) {
   const clean = sanitizeObsSettings(settings);
-  if (window.statsServer?.obsConfigSet) {
-    try {
-      await window.statsServer.obsConfigSet(clean);
-    } catch {
-      // OBS settings are not critical; keep the in-memory value
-    }
-    return clean;
-  }
   try {
     localStorage.setItem(OBS_STORAGE_KEY, JSON.stringify(clean));
   } catch {

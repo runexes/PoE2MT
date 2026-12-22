@@ -1,76 +1,56 @@
-# Contributing
+# Contributing to PoE 2 Map Tracker
 
-Thanks for your interest in improving PoE 2 Map Tracker. This guide covers how to set up the project, the conventions we use, and how to get a change merged.
+Thanks for taking the time to contribute. This project is a small, local browser app, so changes are easiest to review when they stay focused and easy to reproduce.
 
-## Requirements
+## Before you start
 
-- Node.js >= 22.12 (see `.nvmrc`; `nvm use` will pick it up)
-- npm
+- For bugs, please open an issue using the bug report template and include your OS, browser version, and a small `Client.txt` sample (with personal data removed) when the log parser is involved.
+- For larger features or behavior changes, open an issue first so we can agree on the direction before you spend time on a PR.
+- Please be respectful and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Setup
+## Development setup
 
-```bash
+Requirements: Node.js 22.12+.
+
+```sh
 git clone https://github.com/runexes/PoE2MT.git
 cd PoE2MT
 npm install
-```
 
-## Common commands
-
-```bash
-npm start            # build the renderer and launch Electron
-npm run build        # build the renderer bundle only (src/bundle.js)
+npm run build        # bundle the renderer
+npm run serve        # serve at http://127.0.0.1:8080/
+npm start            # build + serve
 npm run build:watch  # rebuild the bundle on change
-npm run lint         # ESLint over src/ and electron/
-npm run format       # Prettier write
-npm run format:check # verify formatting (no writes)
-npm test             # node:test unit tests
+npm run lint         # ESLint over src/ and scripts/
+npm run format       # Prettier
+npm run format:check
+npm test             # node --test
 ```
-
-The `Makefile` exposes the same commands.
 
 ## Project layout
 
-- `electron/` — main process (CommonJS): window, config store, overlay HTTP server, IPC, preload.
-- `src/` — renderer (ES modules, bundled by esbuild): `core/`, `data/`, `log/`, `ui/`.
-- `i18n/` — translations shared by the renderer and the overlay server.
-- `tests/` — `node:test` unit tests.
+- `src/` — renderer (ES modules, bundled by esbuild into `src/bundle.js`). Entry point is `src/app.js`.
+  - `core/` — shared state, constants, i18n, utilities.
+  - `data/` — log parsing and location classification.
+  - `log/` — file access, scanning, tailing.
+  - `obs/` — OBS WebSocket client.
+  - `ui/` — rendering and UI wiring.
+- `i18n/` — `en.json` and `ru.json` message catalogs.
+- `scripts/` — dev static server.
 
-## Code style
+## Making changes
 
-- Formatting is handled by Prettier (`.prettierrc.json`). Run `npm run format` before committing.
-- Linting is handled by ESLint (`eslint.config.mjs`). Run `npm run lint`.
-- Keep the renderer modules free of direct Electron APIs; go through `window.statsServer` (see `electron/preload.js`).
+- Keep PRs small and scoped to a single issue or behavior.
+- If you change the log parser or location classification, add/update tests when practical and include the sample log line that motivated the change.
+- If you add a user-visible string, add it to both `i18n/en.json` and `i18n/ru.json`.
+- Run `npm run lint` and `npm test` before opening a PR.
+- Do not commit `node_modules/`, `dist/`, or local log files.
 
-## Tests
+## Commit and PR notes
 
-Add unit tests for pure logic (especially in `src/core/utils.js`). Run them with `npm test`.
+- Use clear commit messages that describe the reason for the change.
+- In the PR description, explain what changed, why, and how you verified it (screenshots help for UI changes).
 
-## Commits
+## Reporting security issues
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/):
-
-```text
-feat: add X
-fix: correct Y
-chore: update Z
-docs: describe W
-```
-
-## Pull requests
-
-Before opening a PR, make sure:
-
-- `npm run lint`, `npm run format:check`, `npm test` and `npm run build` all pass.
-- The change is focused; unrelated refactors go in their own PR.
-- User-facing changes are noted in `CHANGELOG.md` under `Unreleased`.
-
-Fill in the pull request template and describe the motivation behind the change.
-
-## Reporting bugs and requesting features
-
-Use the GitHub issue templates. For security issues, follow [`SECURITY.md`](SECURITY.md) instead of opening a public issue.
-
-## License
-
-By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).
+Please do not open a public issue for security vulnerabilities. See [SECURITY.md](SECURITY.md) for the reporting process.

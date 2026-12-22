@@ -1,7 +1,7 @@
 import { state } from "../core/state.js";
 import { els } from "../core/dom.js";
 import { t } from "../core/i18n.js";
-import { applyOverlayManagerState, applyServerInfo, renderOverlays } from "./overlays.js";
+import { applyOverlayManagerState, renderOverlays } from "./overlays.js";
 import { renderLocationStats, renderSummary } from "./summary.js";
 import { renderTable } from "./table.js";
 
@@ -32,7 +32,6 @@ export function render() {
   renderLocationStats();
   renderOverlays();
   renderTable();
-  if (state.serverInfo) applyServerInfo(state.serverInfo);
 }
 
 export function renderRealtimeToggle() {
