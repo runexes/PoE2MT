@@ -145,5 +145,7 @@
   "zarokh.name": "Zarokh",
   "zarokh.message": "Ugh... who are you to overthrow your fate|Ugh, this is not the future I had forseen|This cannot be... it is not my time...|My sand... runs out...|The sands shift, Taljari|You would have made a worthy",
   "overlay.idInvalid": "Overlay id must be 1-64 characters and cannot contain slashes or control characters",
-  "overlay.idDuplicate": "Overlay id must be unique"
+  "overlay.idDuplicate": "Overlay id must be unique",
+  "sevira.name": "Sevira",
+  "sevira.message": "Ugh! No! I belong to him!"
 }

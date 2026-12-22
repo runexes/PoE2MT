@@ -36,6 +36,7 @@ export function parseLines(lines, options) {
     recordBossLine(line, t("architect.name"), t("architect.message"));
     recordBossLine(line, t("atziri.name"), t("atziri.message"));
     recordBossLine(line, t("zarokh.name"), t("zarokh.message"));
+    recordBossLine(line, t("sevira.name"), t("sevira.message"));
   }
 
   for (const line of lines) {

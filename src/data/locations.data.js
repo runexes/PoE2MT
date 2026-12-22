@@ -245,7 +245,8 @@ export const POE2_LOCATION_DATA = {
     ["Ворон", "boss", "Delirium", "Увядшая ива"],
     ["Архитектор", "boss", "Vaal", "Храм ваал"],
     ["Атзири", "boss", "Vaal", "Храм ваал"],
-    ["Зарок", "boss", "Trial", "Испытание Сехем"]
+    ["Зарок", "boss", "Trial", "Испытание Сехем"],
+    ["Севира", "boss", "Conquerors", "Сангуарское святилище"]
   ],
   internalHints: [
     ["Conquerors_", "conquerors"],
